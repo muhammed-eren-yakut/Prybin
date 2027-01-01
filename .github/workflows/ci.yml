@@ -48,11 +48,22 @@ jobs:
             -p:EnableCompressionInSingleFile=true -p:DebugType=none -p:DebugSymbols=false `
             -o publish/win-x64
 
+      - name: Package portable zip
+        shell: pwsh
+        run: |
+          $zipPath = "publish/win-x64/Prybin-Portable-${{ github.ref_name }}-win-x64.zip"
+          Compress-Archive -Path "publish/win-x64/Prybin.exe", "LICENSE", "THIRD-PARTY-NOTICES.txt" -DestinationPath $zipPath -Force
+
       - name: Generate SHA256SUMS.txt
         shell: pwsh
         run: |
-          $hash = (Get-FileHash publish/win-x64/Prybin.exe -Algorithm SHA256).Hash.ToLowerInvariant()
-          "$hash  Prybin.exe" | Set-Content -Path publish/win-x64/SHA256SUMS.txt -Encoding ascii
+          $zipName = "Prybin-Portable-${{ github.ref_name }}-win-x64.zip"
+          $exeHash = (Get-FileHash publish/win-x64/Prybin.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          $zipHash = (Get-FileHash "publish/win-x64/$zipName" -Algorithm SHA256).Hash.ToLowerInvariant()
+          @(
+            "$exeHash  Prybin.exe"
+            "$zipHash  $zipName"
+          ) | Set-Content -Path publish/win-x64/SHA256SUMS.txt -Encoding ascii
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -60,4 +71,5 @@ jobs:
           generate_release_notes: true
           files: |
             publish/win-x64/Prybin.exe
+            publish/win-x64/Prybin-Portable-${{ github.ref_name }}-win-x64.zip
             publish/win-x64/SHA256SUMS.txt
