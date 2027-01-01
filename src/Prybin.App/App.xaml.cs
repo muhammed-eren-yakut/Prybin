@@ -62,6 +62,7 @@ public partial class App : Application
             onOpenRequested: () => Dispatcher.Invoke(ShowAndActivateMainWindow),
             onExitRequested: () => Dispatcher.Invoke(RequestExit));
         _trayService.UpdateLabels(LocalizationService.Get("TrayOpen"), LocalizationService.Get("TrayExit"));
+        _trayService.UpdateTheme(ResolveIsDarkTheme(_mainViewModel.SelectedTheme));
         _trayService.SetVisible(_mainViewModel.MinimizeToTray || e.Args.Any(IsMinimizedFlag));
 
         _mainViewModel.TraySettingsChanged += () =>
@@ -110,18 +111,22 @@ public partial class App : Application
             _ => ThemeMode.System
         };
 
-        var isDark = themeSetting switch
-        {
-            "dark" => true,
-            "light" => false,
-            _ => IsSystemDarkTheme()
-        };
+        var isDark = ResolveIsDarkTheme(themeSetting);
 
         Current.Resources["ModalSurfaceBrush"] = new SolidColorBrush(
             isDark ? System.Windows.Media.Color.FromRgb(0x20, 0x20, 0x24) : System.Windows.Media.Color.FromRgb(0xFA, 0xFA, 0xFC));
         Current.Resources["ModalBorderBrush"] = new SolidColorBrush(
             isDark ? System.Windows.Media.Color.FromRgb(0x3F, 0x3F, 0x46) : System.Windows.Media.Color.FromRgb(0xD4, 0xD4, 0xD8));
+
+        (Current as App)?._trayService?.UpdateTheme(isDark);
     }
+
+    private static bool ResolveIsDarkTheme(string themeSetting) => themeSetting switch
+    {
+        "dark" => true,
+        "light" => false,
+        _ => IsSystemDarkTheme()
+    };
 
     public void RequestExit()
     {
