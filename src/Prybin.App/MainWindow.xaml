@@ -1,0 +1,524 @@
+<Window x:Class="Prybin.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Prybin.App.ViewModels"
+        xmlns:conv="clr-namespace:Prybin.App.Converters"
+        Title="{Binding Loc.AppTitle}"
+        Icon="Assets/Prybin.ico"
+        Width="440"
+        Height="340"
+        MinWidth="420"
+        MinHeight="320"
+        WindowStartupLocation="CenterScreen"
+        Topmost="{Binding IsTopmost, Mode=TwoWay}"
+        AllowDrop="True"
+        DragEnter="Window_DragEnter"
+        DragOver="Window_DragOver"
+        DragLeave="Window_DragLeave"
+        Drop="Window_Drop"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <Window.Resources>
+        <conv:PathToImageSourceConverter x:Key="PathToImage"/>
+        <Style x:Key="InverseBoolToVisStyle" TargetType="FrameworkElement">
+            <Setter Property="Visibility" Value="Visible"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding HasScanned}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid Margin="14">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header Bar -->
+            <Grid Grid.Row="0" Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Assets/prybin-logo.png"
+                           Width="28" Height="28" Margin="0,0,10,0"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Loc.AppTitle}" FontSize="17" FontWeight="SemiBold"/>
+                            <Border Margin="8,0,0,0" Padding="6,2" CornerRadius="4"
+                                    Background="#1A2E7D32" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Loc.ZeroNetworkBadge}" FontSize="10" Foreground="#2E7D32" FontWeight="SemiBold"/>
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="{Binding Loc.AppSubtitle}" FontSize="11" Opacity="0.7"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ToggleButton ToolTip="{Binding Loc.AlwaysOnTop}"
+                                  AutomationProperties.Name="{Binding Loc.AlwaysOnTop}"
+                                  IsChecked="{Binding IsTopmost, Mode=TwoWay}"
+                                  Padding="8,5" Margin="0,0,6,0"
+                                  FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13"
+                                  Content="&#xE718;"/>
+                    <ToggleButton ToolTip="{Binding Loc.Settings}"
+                                  AutomationProperties.Name="{Binding Loc.Settings}"
+                                  IsChecked="{Binding IsSettingsOpen, Mode=TwoWay}"
+                                  Padding="8,5"
+                                  FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13"
+                                  Content="&#xE713;"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Main Content Area -->
+            <Grid Grid.Row="1">
+                <!-- State 1: Mini Dropzone -->
+                <Grid Style="{StaticResource InverseBoolToVisStyle}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <Border CornerRadius="12" Padding="20">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="#08808080"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsDragOver}" Value="True">
+                                            <Setter Property="Background" Value="#1A6366F1"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                        </Border>
+                        <Rectangle RadiusX="12" RadiusY="12" StrokeThickness="1.5" StrokeDashArray="5 3" IsHitTestVisible="False">
+                            <Rectangle.Style>
+                                <Style TargetType="Rectangle">
+                                    <Setter Property="Stroke" Value="#45808080"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsDragOver}" Value="True">
+                                            <Setter Property="Stroke" Value="#6366F1"/>
+                                            <Setter Property="StrokeThickness" Value="2"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Rectangle.Style>
+                        </Rectangle>
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20">
+                            <Image Source="pack://application:,,,/Assets/prybin-logo.png"
+                                   Width="58" Height="58" Margin="0,0,0,10"
+                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <TextBlock Text="{Binding Loc.DropTitle}" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding Loc.DropHint}" FontSize="11.5" Opacity="0.7"
+                                       HorizontalAlignment="Center" TextAlignment="Center" Margin="0,4,0,14"/>
+                            <Button Content="{Binding Loc.BrowseFiles}" Click="BrowseFiles_Click"
+                                    Padding="16,7" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                    <ItemsControl Grid.Row="1" ItemsSource="{Binding Warnings}" Margin="0,6,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#20D32F2F" CornerRadius="4" Padding="8,4" Margin="0,0,0,2">
+                                    <TextBlock Text="{Binding}" FontSize="11" Foreground="#C62828" TextWrapping="Wrap"/>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+
+                <!-- State 2: Preview & Filter Grid -->
+                <Grid Visibility="{Binding HasScanned, Converter={StaticResource BoolToVis}}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Summary & Quick Actions -->
+                    <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Content="{Binding Loc.SelectAll}" Command="{Binding SelectAllCommand}" Padding="8,3" Margin="0,0,4,0" FontSize="11"/>
+                            <Button Content="{Binding Loc.SelectNone}" Command="{Binding SelectNoneCommand}" Padding="8,3" Margin="0,0,6,0" FontSize="11"/>
+                            <Button Content="{Binding Loc.ClearButton}" Command="{Binding ResetToDropzoneCommand}" Padding="8,3" FontSize="11"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding SummaryText}" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+
+                    <!-- Filters & Kind Pills -->
+                    <WrapPanel Grid.Row="1" Margin="0,0,0,8" VerticalAlignment="Center">
+                        <CheckBox Content="{Binding Loc.SkipBackgrounds}" IsChecked="{Binding SkipBackgrounds, Mode=TwoWay}" Margin="0,0,14,4"/>
+                        <CheckBox Content="{Binding SkipSmallIconsLabel}" IsChecked="{Binding SkipSmallIcons, Mode=TwoWay}" Margin="0,0,14,4"/>
+                        <CheckBox Content="{Binding Loc.Deduplicate}" IsChecked="{Binding Deduplicate, Mode=TwoWay}" Margin="0,0,14,4"/>
+
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding HasMultipleKinds, Converter={StaticResource BoolToVis}}">
+                            <Button Content="{Binding Loc.FilterAll}" Command="{Binding SetKindFilterCommand}" CommandParameter="All" Padding="8,2" FontSize="11" Margin="0,0,4,4">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedKindFilter}" Value="All">
+                                                <Setter Property="Background" Value="#6366F1"/>
+                                                <Setter Property="Foreground" Value="White"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                            <Button Content="{Binding Loc.FilterImages}" Command="{Binding SetKindFilterCommand}" CommandParameter="Image" Visibility="{Binding HasImages, Converter={StaticResource BoolToVis}}" Padding="8,2" FontSize="11" Margin="0,0,4,4">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedKindFilter}" Value="Image">
+                                                <Setter Property="Background" Value="#6366F1"/>
+                                                <Setter Property="Foreground" Value="White"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                            <Button Content="{Binding Loc.FilterAudio}" Command="{Binding SetKindFilterCommand}" CommandParameter="Audio" Visibility="{Binding HasAudio, Converter={StaticResource BoolToVis}}" Padding="8,2" FontSize="11" Margin="0,0,4,4">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedKindFilter}" Value="Audio">
+                                                <Setter Property="Background" Value="#6366F1"/>
+                                                <Setter Property="Foreground" Value="White"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                            <Button Content="{Binding Loc.FilterVideo}" Command="{Binding SetKindFilterCommand}" CommandParameter="Video" Visibility="{Binding HasVideo, Converter={StaticResource BoolToVis}}" Padding="8,2" FontSize="11" Margin="0,0,4,4">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedKindFilter}" Value="Video">
+                                                <Setter Property="Background" Value="#6366F1"/>
+                                                <Setter Property="Foreground" Value="White"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                            <Button Content="{Binding Loc.FilterAttachments}" Command="{Binding SetKindFilterCommand}" CommandParameter="Attachment" Visibility="{Binding HasAttachments, Converter={StaticResource BoolToVis}}" Padding="8,2" FontSize="11" Margin="0,0,4,4">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedKindFilter}" Value="Attachment">
+                                                <Setter Property="Background" Value="#6366F1"/>
+                                                <Setter Property="Foreground" Value="White"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </StackPanel>
+                    </WrapPanel>
+
+                    <!-- Progress & Warnings -->
+                    <StackPanel Grid.Row="2" Margin="0,0,0,6">
+                        <Grid Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <ProgressBar Value="{Binding ProgressValue}" Maximum="100" Height="6"/>
+                                <TextBlock Text="{Binding StatusText}" FontSize="11" Opacity="0.78" Margin="0,3,0,0"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="{Binding Loc.Cancel}" Command="{Binding CancelOperationCommand}"
+                                    Margin="8,0,0,0" Padding="10,3" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <ItemsControl ItemsSource="{Binding Warnings}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#20D32F2F" CornerRadius="4" Padding="8,4" Margin="0,0,0,4">
+                                        <TextBlock Text="{Binding}" FontSize="11.5" Foreground="#C62828" TextWrapping="Wrap"/>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <!-- Virtualized Thumbnail Grid -->
+                    <ListBox Grid.Row="3"
+                             ItemsSource="{Binding VisibleItems}"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             BorderThickness="1"
+                             Padding="4">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel IsItemsHost="True" Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:MediaItemViewModel}">
+                                <Border Width="124" Height="144" Margin="4" Padding="6" CornerRadius="7" Cursor="Hand"
+                                        MouseLeftButtonDown="Card_MouseLeftButtonDown">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="BorderThickness" Value="1"/>
+                                            <Setter Property="BorderBrush" Value="{DynamicResource SystemControlForegroundBaseLowBrush}"/>
+                                            <Setter Property="Background" Value="Transparent"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                    <Setter Property="BorderThickness" Value="2"/>
+                                                    <Setter Property="BorderBrush" Value="#6366F1"/>
+                                                    <Setter Property="Background" Value="#106366F1"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="80"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Border Grid.Row="0" CornerRadius="5" ClipToBounds="True" Background="#14808080">
+                                            <Grid>
+                                                <Image Source="{Binding PreviewPath, Converter={StaticResource PathToImage}}" Stretch="Uniform"
+                                                       Visibility="{Binding HasPreview, Converter={StaticResource BoolToVis}}"/>
+                                                <TextBlock Text="{Binding ExtensionBadge}" FontWeight="Bold" FontSize="14"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.6">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding HasPreview}" Value="False">
+                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+
+                                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                          HorizontalAlignment="Left" VerticalAlignment="Top" Margin="2"/>
+
+                                                <Button HorizontalAlignment="Right" VerticalAlignment="Top" Margin="2"
+                                                        Padding="4,2" FontSize="10"
+                                                        Visibility="{Binding HasPreview, Converter={StaticResource BoolToVis}}"
+                                                        ToolTip="{Binding DataContext.Loc.PreviewTooltip, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        AutomationProperties.Name="{Binding DataContext.Loc.PreviewTooltip, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        Command="{Binding DataContext.OpenPreviewCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}"
+                                                        FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                                        Content="&#xE71E;"/>
+
+                                                <Border HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                                                        Background="#C0D97706" CornerRadius="3" Padding="4,1" Margin="2"
+                                                        Visibility="{Binding IsLikelyBackground, Converter={StaticResource BoolToVis}}">
+                                                    <TextBlock Text="{Binding DataContext.Loc.BackgroundBadge, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                               Foreground="White" FontSize="8.5" FontWeight="Bold"/>
+                                                </Border>
+
+                                                <Border HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                                        Background="#B0000000" CornerRadius="3" Padding="4,1" Margin="2">
+                                                    <TextBlock Text="{Binding ExtensionBadge}" Foreground="White" FontSize="9.5" FontWeight="SemiBold"/>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+
+                                        <StackPanel Grid.Row="1" Margin="0,5,0,0">
+                                            <TextBlock Text="{Binding Name}" FontSize="11" FontWeight="Medium" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                            <TextBlock FontSize="10" Opacity="0.7">
+                                                <Run Text="{Binding DimensionsText, Mode=OneWay}"/>
+                                                <Run Text=" • "/>
+                                                <Run Text="{Binding SizeText, Mode=OneWay}"/>
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Grid>
+
+            <!-- Footer Action Bar -->
+            <Grid Grid.Row="2" Margin="0,10,0,0" Visibility="{Binding HasScanned, Converter={StaticResource BoolToVis}}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding Loc.OutputFolderLabel}" VerticalAlignment="Center" FontSize="11.5" Margin="0,0,6,0"/>
+                    <TextBox Grid.Column="1" Text="{Binding OutputDirectory, Mode=TwoWay}" FontSize="11.5" VerticalContentAlignment="Center"/>
+                    <Button Grid.Column="2" Content="{Binding Loc.ChangeFolder}" Click="ChangeFolder_Click" Margin="6,0,0,0" Padding="10,4"/>
+                </Grid>
+
+                <DockPanel Grid.Row="1">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Content="{Binding Loc.OpenFolderButton}" Command="{Binding OpenOutputFolderCommand}"
+                                Visibility="{Binding IsDone, Converter={StaticResource BoolToVis}}"
+                                Padding="14,7" Margin="0,0,8,0"/>
+                        <Button Content="{Binding Loc.ExtractButton}" Command="{Binding ExtractSelectedCommand}"
+                                Padding="18,7" FontWeight="SemiBold"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding SelectedSummaryText}" FontSize="11.5" FontWeight="SemiBold" Opacity="0.85"/>
+                        <TextBlock Text="{Binding StatusText}" FontSize="11.5" FontWeight="SemiBold" Foreground="#2E7D32"
+                                   Visibility="{Binding IsDone, Converter={StaticResource BoolToVis}}"/>
+                    </StackPanel>
+                </DockPanel>
+            </Grid>
+        </Grid>
+
+        <!-- Opaque Centered Settings Modal -->
+        <Grid Visibility="{Binding IsSettingsOpen, Converter={StaticResource BoolToVis}}"
+              Background="#99000000" MouseLeftButtonUp="SettingsBackdrop_MouseLeftButtonUp">
+            <Border MaxWidth="430" MaxHeight="500" Margin="20" Padding="16" CornerRadius="10"
+                    Background="{DynamicResource ModalSurfaceBrush}"
+                    BorderBrush="{DynamicResource ModalBorderBrush}"
+                    BorderThickness="1"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    MouseLeftButtonUp="ModalCard_MouseLeftButtonUp">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                        <Button DockPanel.Dock="Right" Content="{Binding Loc.CloseSettings}" Command="{Binding CloseSettingsCommand}" Padding="10,3" FontSize="11"/>
+                        <TextBlock Text="{Binding Loc.Settings}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    </DockPanel>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+                        <StackPanel>
+                            <!-- Appearance & Language -->
+                            <TextBlock Text="{Binding Loc.SettingsGeneralSection}" FontSize="11.5" FontWeight="SemiBold" Opacity="0.7" Margin="0,0,0,6"/>
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="130"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Loc.ThemeLabel}" VerticalAlignment="Center"/>
+                                <ComboBox Grid.Column="1" SelectedValuePath="Tag" SelectedValue="{Binding SelectedTheme, Mode=TwoWay}">
+                                    <ComboBoxItem Content="{Binding Loc.ThemeSystem}" Tag="system"/>
+                                    <ComboBoxItem Content="{Binding Loc.ThemeDark}" Tag="dark"/>
+                                    <ComboBoxItem Content="{Binding Loc.ThemeLight}" Tag="light"/>
+                                </ComboBox>
+                            </Grid>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="130"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Loc.LanguageLabel}" VerticalAlignment="Center"/>
+                                <ComboBox Grid.Column="1" SelectedValuePath="Tag" SelectedValue="{Binding SelectedLanguage, Mode=TwoWay}">
+                                    <ComboBoxItem Content="Auto (System)" Tag="auto"/>
+                                    <ComboBoxItem Content="Türkçe" Tag="tr"/>
+                                    <ComboBoxItem Content="English" Tag="en"/>
+                                </ComboBox>
+                            </Grid>
+
+                            <Separator Margin="0,0,0,10"/>
+
+                            <!-- System & Background -->
+                            <TextBlock Text="{Binding Loc.SettingsSystemSection}" FontSize="11.5" FontWeight="SemiBold" Opacity="0.7" Margin="0,0,0,6"/>
+                            <CheckBox IsChecked="{Binding MinimizeToTray, Mode=TwoWay}" Margin="0,0,0,6">
+                                <TextBlock Text="{Binding Loc.MinimizeToTrayText}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox IsChecked="{Binding StartWithWindows, Mode=TwoWay}" Margin="0,0,0,6">
+                                <TextBlock Text="{Binding Loc.StartWithWindowsText}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox IsChecked="{Binding ContextMenuEnabled, Mode=TwoWay}" Margin="0,0,0,6">
+                                <TextBlock Text="{Binding Loc.ContextMenuEnable}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox IsChecked="{Binding ContextMenuDirectExtract, Mode=TwoWay}" IsEnabled="{Binding ContextMenuEnabled}" Margin="18,0,0,12">
+                                <TextBlock Text="{Binding Loc.ContextMenuDirect}" TextWrapping="Wrap"/>
+                            </CheckBox>
+
+                            <Separator Margin="0,0,0,10"/>
+
+                            <!-- Extraction & Filters -->
+                            <TextBlock Text="{Binding Loc.SettingsExtractionSection}" FontSize="11.5" FontWeight="SemiBold" Opacity="0.7" Margin="0,0,0,6"/>
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="130"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Loc.SmallIconThresholdLabel}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                <ComboBox Grid.Column="1" SelectedValuePath="Tag" SelectedValue="{Binding SelectedSmallIconPreset, Mode=TwoWay}">
+                                    <ComboBoxItem Content="2 KB / 32 px" Tag="2kb_32px"/>
+                                    <ComboBoxItem Content="5 KB / 50 px" Tag="5kb_50px"/>
+                                    <ComboBoxItem Content="15 KB / 100 px" Tag="15kb_100px"/>
+                                    <ComboBoxItem Content="50 KB / 150 px" Tag="50kb_150px"/>
+                                </ComboBox>
+                            </Grid>
+
+                            <TextBlock Text="{Binding Loc.OutputModeLabel}" FontSize="11.5" Margin="0,2,0,4"/>
+                            <CheckBox IsChecked="{Binding UseFixedOutputDirectory, Mode=TwoWay}" Margin="0,0,0,6">
+                                <TextBlock Text="{Binding Loc.OutputModeFixed}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <Grid Margin="18,0,0,8" Visibility="{Binding UseFixedOutputDirectory, Converter={StaticResource BoolToVis}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding FixedOutputDirectory, Mode=TwoWay}" FontSize="11.5" VerticalContentAlignment="Center"/>
+                                <Button Grid.Column="1" Content="{Binding Loc.ChangeFolder}" Click="PickFixedFolder_Click" Margin="6,0,0,0" Padding="8,3"/>
+                            </Grid>
+
+                            <CheckBox IsChecked="{Binding ConvertEmfToPng, Mode=TwoWay}" Margin="0,0,0,6">
+                                <TextBlock Text="{Binding Loc.ConvertEmf}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox IsChecked="{Binding AutoOpenFolder, Mode=TwoWay}" Margin="0,0,0,4">
+                                <TextBlock Text="{Binding Loc.AutoOpenFolder}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Opaque High-Resolution Lightbox Preview Overlay -->
+        <Grid Visibility="{Binding IsPreviewOpen, Converter={StaticResource BoolToVis}}"
+              Background="#CC000000" MouseLeftButtonUp="LightboxBackdrop_MouseLeftButtonUp">
+            <Border MaxWidth="620" MaxHeight="480" Margin="24" Padding="14" CornerRadius="10"
+                    Background="{DynamicResource ModalSurfaceBrush}"
+                    BorderBrush="{DynamicResource ModalBorderBrush}"
+                    BorderThickness="1"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    MouseLeftButtonUp="ModalCard_MouseLeftButtonUp">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                        <Button DockPanel.Dock="Right" Content="{Binding Loc.ClosePreview}" Command="{Binding ClosePreviewCommand}" Padding="10,3" FontSize="11"/>
+                        <TextBlock Text="{Binding PreviewingItem.Name}" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                    <Border Grid.Row="1" Background="#14808080" CornerRadius="6" Padding="8">
+                        <Image Source="{Binding PreviewImageSource}" Stretch="Uniform" MaxHeight="340"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Border>
+                    <TextBlock Grid.Row="2" Margin="0,8,0,0" FontSize="11.5" Opacity="0.8" HorizontalAlignment="Center">
+                        <Run Text="{Binding PreviewingItem.DimensionsText, Mode=OneWay}"/>
+                        <Run Text=" • "/>
+                        <Run Text="{Binding PreviewingItem.SizeText, Mode=OneWay}"/>
+                        <Run Text=" • "/>
+                        <Run Text="{Binding PreviewingItem.ExtensionBadge, Mode=OneWay}"/>
+                    </TextBlock>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

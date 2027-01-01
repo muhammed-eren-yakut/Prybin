@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve"><value>Prybin</value></data>
+  <data name="AppSubtitle" xml:space="preserve"><value>Çevrimdışı Dosya İçi Medya Çıkarıcı</value></data>
+  <data name="DropTitle" xml:space="preserve"><value>Dosyaları buraya sürükleyip bırakın</value></data>
+  <data name="DropHint" xml:space="preserve"><value>PDF, DOCX, PPTX, XLSX, EPUB, ODT, ODP, ODS</value></data>
+  <data name="BrowseFiles" xml:space="preserve"><value>Dosya Seç</value></data>
+  <data name="AlwaysOnTop" xml:space="preserve"><value>Her zaman üstte tut</value></data>
+  <data name="Settings" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="Scanning" xml:space="preserve"><value>Taranıyor...</value></data>
+  <data name="Extracting" xml:space="preserve"><value>Çıkarılıyor...</value></data>
+  <data name="Cancel" xml:space="preserve"><value>İptal</value></data>
+  <data name="SkipSmallIcons" xml:space="preserve"><value>Küçük simgeleri atla (&lt;5 KB / &lt;50px)</value></data>
+  <data name="SkipBackgrounds" xml:space="preserve"><value>Arka planları atla</value></data>
+  <data name="Deduplicate" xml:space="preserve"><value>Tekrarları tekilleştir (SHA-256)</value></data>
+  <data name="SelectedCounter" xml:space="preserve"><value>{0} / {1} seçili • {2}</value></data>
+  <data name="ContextMenuLabel" xml:space="preserve"><value>Prybin ile Medyaları Çıkar</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>Tümü</value></data>
+  <data name="FilterImages" xml:space="preserve"><value>Görsel</value></data>
+  <data name="FilterAudio" xml:space="preserve"><value>Ses</value></data>
+  <data name="FilterVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="FilterAttachments" xml:space="preserve"><value>Ek</value></data>
+  <data name="PreviewTooltip" xml:space="preserve"><value>Önizle</value></data>
+  <data name="ClosePreview" xml:space="preserve"><value>Kapat</value></data>
+  <data name="BackgroundBadge" xml:space="preserve"><value>ARKA PLAN</value></data>
+  <data name="SettingsGeneralSection" xml:space="preserve"><value>Görünüm &amp; Dil</value></data>
+  <data name="SettingsSystemSection" xml:space="preserve"><value>Sistem &amp; Arka Plan</value></data>
+  <data name="SettingsExtractionSection" xml:space="preserve"><value>Çıkarma &amp; Filtreler</value></data>
+  <data name="ThemeLabel" xml:space="preserve"><value>Tema</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Sistem (Otomatik)</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Koyu</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Açık</value></data>
+  <data name="MinimizeToTrayText" xml:space="preserve"><value>Kapatınca sistem tepsisinde (arka planda) çalışmaya devam et</value></data>
+  <data name="StartWithWindowsText" xml:space="preserve"><value>Bilgisayar açıldığında sistem tepsisinde başlat</value></data>
+  <data name="SmallIconThresholdLabel" xml:space="preserve"><value>Küçük simge eşiği</value></data>
+  <data name="OutputModeLabel" xml:space="preserve"><value>Varsayılan çıktı klasörü</value></data>
+  <data name="OutputModeBesideSource" xml:space="preserve"><value>Kaynak dosyanın yanında (_prybin)</value></data>
+  <data name="OutputModeFixed" xml:space="preserve"><value>Sabit klasör</value></data>
+  <data name="TrayOpen" xml:space="preserve"><value>Prybin'i Aç</value></data>
+  <data name="TrayExit" xml:space="preserve"><value>Çıkış</value></data>
+  <data name="CloseSettings" xml:space="preserve"><value>Kapat</value></data>
+  <data name="UnsupportedFilesOnly" xml:space="preserve"><value>Desteklenen dosya bulunamadı. Desteklenenler: PDF, DOCX, PPTX, XLSX, EPUB, ODT, ODP, ODS</value></data>
+  <data name="ExtractionErrorPrefix" xml:space="preserve"><value>Çıkarma hatası</value></data>
+  <data name="ConvertEmf" xml:space="preserve"><value>EMF/WMF dosyalarını PNG'ye dönüştür</value></data>
+  <data name="AutoOpenFolder" xml:space="preserve"><value>Bitince klasörü otomatik aç</value></data>
+  <data name="ContextMenuEnable" xml:space="preserve"><value>Windows sağ tık menüsüne "Prybin ile Medyaları Çıkar" ekle</value></data>
+  <data name="ContextMenuDirect" xml:space="preserve"><value>Sağ tıkla tıklandığında önizlemeden doğrudan çıkar</value></data>
+  <data name="ExtractButton" xml:space="preserve"><value>Medyaları Çıkar</value></data>
+  <data name="OpenFolderButton" xml:space="preserve"><value>Klasörü Aç</value></data>
+  <data name="ClearButton" xml:space="preserve"><value>Yeni Tarama</value></data>
+  <data name="ChangeFolder" xml:space="preserve"><value>Değiştir</value></data>
+  <data name="OutputFolderLabel" xml:space="preserve"><value>Hedef:</value></data>
+  <data name="ZeroNetworkBadge" xml:space="preserve"><value>%100 Çevrimdışı • Sıfır Ağ</value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>Dil</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>Tümünü Seç</value></data>
+  <data name="SelectNone" xml:space="preserve"><value>Seçimi Temizle</value></data>
+  <data name="DoneMessage" xml:space="preserve"><value>{0} dosya çıkarıldı ({1}).</value></data>
+  <data name="NoMediaFound" xml:space="preserve"><value>Çıkarılabilir medya bulunamadı.</value></data>
+  <data name="ImageWord" xml:space="preserve"><value>görsel</value></data>
+  <data name="AudioWord" xml:space="preserve"><value>ses</value></data>
+  <data name="VideoWord" xml:space="preserve"><value>video</value></data>
+  <data name="AttachmentWord" xml:space="preserve"><value>ek</value></data>
+  <data name="TotalWord" xml:space="preserve"><value>Toplam</value></data>
+  <data name="SkipSmallIconsFormat" xml:space="preserve"><value>Küçük simgeleri atla ({0})</value></data>
+  <data name="BrowseDialogFilter" xml:space="preserve"><value>Desteklenen Belgeler|*.pdf;*.docx;*.pptx;*.xlsx;*.epub;*.odt;*.odp;*.ods|Tüm Dosyalar|*.*</value></data>
+  <data name="WarnEncrypted" xml:space="preserve"><value>Bu dosya şifreli ve açılamadı.</value></data>
+  <data name="WarnCorrupted" xml:space="preserve"><value>Dosya bozuk veya geçersiz.</value></data>
+  <data name="WarnUnsupported" xml:space="preserve"><value>Desteklenmeyen dosya biçimi.</value></data>
+  <data name="WarnZipBomb" xml:space="preserve"><value>Güvenli olmayan arşiv boyutu veya sıkıştırma oranı nedeniyle engellendi.</value></data>
+  <data name="WarnReadError" xml:space="preserve"><value>Dosya okunamadı.</value></data>
+</root>

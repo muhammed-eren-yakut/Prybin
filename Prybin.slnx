@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Prybin.Core/Prybin.Core.csproj" />
+    <Project Path="src/Prybin.App/Prybin.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Prybin.Core.Tests/Prybin.Core.Tests.csproj" />
+  </Folder>
+</Solution>

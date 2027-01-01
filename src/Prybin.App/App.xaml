@@ -1,0 +1,10 @@
+<Application x:Class="Prybin.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ThemeMode="System">
+    <Application.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        <SolidColorBrush x:Key="ModalSurfaceBrush" Color="#FF202020"/>
+        <SolidColorBrush x:Key="ModalBorderBrush" Color="#FF3D3D3D"/>
+    </Application.Resources>
+</Application>

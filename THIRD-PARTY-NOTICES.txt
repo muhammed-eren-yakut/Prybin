@@ -1,0 +1,24 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+
+Prybin incorporates components from the third-party libraries listed below.
+
+1. PDFium (via bblanchon.PDFium.Win32)
+   License: Apache-2.0 / BSD-3-Clause
+   https://pdfium.googlesource.com/pdfium/
+   https://github.com/bblanchon/pdfium-binaries
+
+2. UglyToad.PdfPig
+   License: Apache-2.0
+   https://github.com/UglyToad/PdfPig
+
+3. CommunityToolkit.Mvvm
+   License: MIT
+   https://github.com/CommunityToolkit/dotnet
+
+4. System.Drawing.Common
+   License: MIT
+   https://github.com/dotnet/winforms
+
+5. xUnit (test suite only)
+   License: Apache-2.0
+   https://github.com/xunit/xunit

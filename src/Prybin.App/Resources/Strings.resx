@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve"><value>Prybin</value></data>
+  <data name="AppSubtitle" xml:space="preserve"><value>Offline File Media Extractor</value></data>
+  <data name="DropTitle" xml:space="preserve"><value>Drop files here</value></data>
+  <data name="DropHint" xml:space="preserve"><value>PDF, DOCX, PPTX, XLSX, EPUB, ODT, ODP, ODS</value></data>
+  <data name="BrowseFiles" xml:space="preserve"><value>Choose Files</value></data>
+  <data name="AlwaysOnTop" xml:space="preserve"><value>Always on top</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Scanning" xml:space="preserve"><value>Scanning...</value></data>
+  <data name="Extracting" xml:space="preserve"><value>Extracting...</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="SkipSmallIcons" xml:space="preserve"><value>Skip small icons (&lt;5 KB / &lt;50px)</value></data>
+  <data name="SkipBackgrounds" xml:space="preserve"><value>Skip backgrounds</value></data>
+  <data name="Deduplicate" xml:space="preserve"><value>Deduplicate (SHA-256)</value></data>
+  <data name="SelectedCounter" xml:space="preserve"><value>{0} / {1} selected • {2}</value></data>
+  <data name="ContextMenuLabel" xml:space="preserve"><value>Extract Media with Prybin</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>All</value></data>
+  <data name="FilterImages" xml:space="preserve"><value>Images</value></data>
+  <data name="FilterAudio" xml:space="preserve"><value>Audio</value></data>
+  <data name="FilterVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="FilterAttachments" xml:space="preserve"><value>Attachments</value></data>
+  <data name="PreviewTooltip" xml:space="preserve"><value>Preview</value></data>
+  <data name="ClosePreview" xml:space="preserve"><value>Close</value></data>
+  <data name="BackgroundBadge" xml:space="preserve"><value>BG</value></data>
+  <data name="SettingsGeneralSection" xml:space="preserve"><value>Appearance &amp; Language</value></data>
+  <data name="SettingsSystemSection" xml:space="preserve"><value>System &amp; Background</value></data>
+  <data name="SettingsExtractionSection" xml:space="preserve"><value>Extraction &amp; Filters</value></data>
+  <data name="ThemeLabel" xml:space="preserve"><value>Theme</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>System (Auto)</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="MinimizeToTrayText" xml:space="preserve"><value>Keep running in system tray when closed</value></data>
+  <data name="StartWithWindowsText" xml:space="preserve"><value>Start automatically with Windows (minimized to tray)</value></data>
+  <data name="SmallIconThresholdLabel" xml:space="preserve"><value>Small icon threshold</value></data>
+  <data name="OutputModeLabel" xml:space="preserve"><value>Default output folder</value></data>
+  <data name="OutputModeBesideSource" xml:space="preserve"><value>Next to source file (_prybin)</value></data>
+  <data name="OutputModeFixed" xml:space="preserve"><value>Fixed folder</value></data>
+  <data name="TrayOpen" xml:space="preserve"><value>Open Prybin</value></data>
+  <data name="TrayExit" xml:space="preserve"><value>Exit</value></data>
+  <data name="CloseSettings" xml:space="preserve"><value>Close</value></data>
+  <data name="UnsupportedFilesOnly" xml:space="preserve"><value>No supported files found. Supported: PDF, DOCX, PPTX, XLSX, EPUB, ODT, ODP, ODS</value></data>
+  <data name="ExtractionErrorPrefix" xml:space="preserve"><value>Extraction error</value></data>
+  <data name="ConvertEmf" xml:space="preserve"><value>Convert EMF/WMF to PNG</value></data>
+  <data name="AutoOpenFolder" xml:space="preserve"><value>Open folder when done</value></data>
+  <data name="ContextMenuEnable" xml:space="preserve"><value>Add "Extract Media with Prybin" to Windows context menu</value></data>
+  <data name="ContextMenuDirect" xml:space="preserve"><value>Extract directly on context menu click (no preview)</value></data>
+  <data name="ExtractButton" xml:space="preserve"><value>Extract Media</value></data>
+  <data name="OpenFolderButton" xml:space="preserve"><value>Open Folder</value></data>
+  <data name="ClearButton" xml:space="preserve"><value>New Scan</value></data>
+  <data name="ChangeFolder" xml:space="preserve"><value>Change</value></data>
+  <data name="OutputFolderLabel" xml:space="preserve"><value>Destination:</value></data>
+  <data name="ZeroNetworkBadge" xml:space="preserve"><value>100% Offline • Zero Network</value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>Language</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>Select All</value></data>
+  <data name="SelectNone" xml:space="preserve"><value>Clear Selection</value></data>
+  <data name="DoneMessage" xml:space="preserve"><value>{0} files extracted ({1}).</value></data>
+  <data name="NoMediaFound" xml:space="preserve"><value>No extractable media found.</value></data>
+  <data name="ImageWord" xml:space="preserve"><value>images</value></data>
+  <data name="AudioWord" xml:space="preserve"><value>audio</value></data>
+  <data name="VideoWord" xml:space="preserve"><value>video</value></data>
+  <data name="AttachmentWord" xml:space="preserve"><value>attachments</value></data>
+  <data name="TotalWord" xml:space="preserve"><value>Total</value></data>
+  <data name="SkipSmallIconsFormat" xml:space="preserve"><value>Skip small icons ({0})</value></data>
+  <data name="BrowseDialogFilter" xml:space="preserve"><value>Supported Documents|*.pdf;*.docx;*.pptx;*.xlsx;*.epub;*.odt;*.odp;*.ods|All Files|*.*</value></data>
+  <data name="WarnEncrypted" xml:space="preserve"><value>This file is encrypted and could not be opened.</value></data>
+  <data name="WarnCorrupted" xml:space="preserve"><value>This file appears corrupted or invalid.</value></data>
+  <data name="WarnUnsupported" xml:space="preserve"><value>Unsupported file format.</value></data>
+  <data name="WarnZipBomb" xml:space="preserve"><value>Blocked due to unsafe archive size or compression ratio.</value></data>
+  <data name="WarnReadError" xml:space="preserve"><value>File could not be read.</value></data>
+</root>
