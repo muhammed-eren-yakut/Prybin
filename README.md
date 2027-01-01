@@ -59,14 +59,18 @@ Prybin extracts embedded images, audio, video, and attachments from `.pdf`, `.do
 
 ---
 
-## Installation & Usage (Portable)
+## Installation & Usage
 
-1. Download `Prybin.exe` from the [GitHub Releases](https://github.com/muhammed-eren-yakut/Prybin/releases) page (single portable executable, no installer required).
-2. Optionally verify the file checksum against `SHA256SUMS.txt`:
+Choose either the **Installer** or **Portable** build from [GitHub Releases](https://github.com/muhammed-eren-yakut/Prybin/releases):
+
+- **Installer (Recommended):** Download `Prybin-Setup-vX.Y.Z-win-x64.exe` — installs per-user without admin privileges, adds Start Menu / Installed Apps entries, and cleans up context menu & startup entries on uninstall.
+- **Portable:** Download `Prybin-Portable-vX.Y.Z-win-x64.zip` (or standalone `Prybin.exe`) — zero installation required.
+
+1. Optionally verify the downloaded file checksum against `SHA256SUMS.txt`:
    ```powershell
-   Get-FileHash .\Prybin.exe -Algorithm SHA256
+   Get-FileHash .\Prybin-Setup-v1.0.0-win-x64.exe -Algorithm SHA256
    ```
-3. Drag and drop files or folders onto Prybin and click **Extract Media** (default output: `<filename>_prybin` next to the source document).
+2. Drag and drop files or folders onto Prybin and click **Extract Media** (default output: `<filename>_prybin` next to the source document).
 
 > **Windows SmartScreen Note:** Because Prybin is an unsigned open-source binary, Windows SmartScreen may show *"Windows protected your PC"* on first launch. Click **More info → Run anyway**, or build directly from source below.
 

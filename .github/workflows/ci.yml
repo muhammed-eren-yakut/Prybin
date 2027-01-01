@@ -54,15 +54,33 @@ jobs:
           $zipPath = "publish/win-x64/Prybin-Portable-${{ github.ref_name }}-win-x64.zip"
           Compress-Archive -Path "publish/win-x64/Prybin.exe", "LICENSE", "THIRD-PARTY-NOTICES.txt" -DestinationPath $zipPath -Force
 
+      - name: Build Inno Setup installer
+        shell: pwsh
+        run: |
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -First 1)
+          if (-not $iscc -and (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) {
+            $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          }
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          }
+          $ver = "${{ github.ref_name }}".TrimStart('v')
+          & $iscc "/DAppVersion=$ver" "installer\Prybin.iss"
+
       - name: Generate SHA256SUMS.txt
         shell: pwsh
         run: |
+          $ver = "${{ github.ref_name }}".TrimStart('v')
           $zipName = "Prybin-Portable-${{ github.ref_name }}-win-x64.zip"
+          $setupName = "Prybin-Setup-v$ver-win-x64.exe"
           $exeHash = (Get-FileHash publish/win-x64/Prybin.exe -Algorithm SHA256).Hash.ToLowerInvariant()
           $zipHash = (Get-FileHash "publish/win-x64/$zipName" -Algorithm SHA256).Hash.ToLowerInvariant()
+          $setupHash = (Get-FileHash "publish/win-x64/$setupName" -Algorithm SHA256).Hash.ToLowerInvariant()
           @(
-            "$exeHash  Prybin.exe"
+            "$setupHash  $setupName"
             "$zipHash  $zipName"
+            "$exeHash  Prybin.exe"
           ) | Set-Content -Path publish/win-x64/SHA256SUMS.txt -Encoding ascii
 
       - name: Create GitHub Release
@@ -70,6 +88,7 @@ jobs:
         with:
           generate_release_notes: true
           files: |
-            publish/win-x64/Prybin.exe
+            publish/win-x64/Prybin-Setup-*-win-x64.exe
             publish/win-x64/Prybin-Portable-${{ github.ref_name }}-win-x64.zip
+            publish/win-x64/Prybin.exe
             publish/win-x64/SHA256SUMS.txt

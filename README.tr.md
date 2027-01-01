@@ -59,14 +59,18 @@ Prybin; `.pdf`, `.docx`, `.pptx`, `.xlsx`, `.epub`, `.odt`, `.odp` ve `.ods` bel
 
 ---
 
-## Kurulum & Kullanım (Portable)
+## Kurulum & Kullanım
 
-1. [GitHub Releases](https://github.com/muhammed-eren-yakut/Prybin/releases) sayfasından `Prybin.exe` dosyasını indirin (tek dosya, kurulum gerektirmez).
-2. İsteğe bağlı olarak indirdiğiniz dosyanın bütünlüğünü `SHA256SUMS.txt` ile doğrulayın:
+[GitHub Releases](https://github.com/muhammed-eren-yakut/Prybin/releases) sayfasından **Kurulumlu (Setup)** veya **Taşınabilir (Portable)** sürümü seçebilirsiniz:
+
+- **Kurulum Dosyası (Önerilen):** `Prybin-Setup-vX.Y.Z-win-x64.exe` — yönetici izni istemeden kurulur, Başlat Menüsü ve Windows *Yüklü Uygulamalar* listesinde görünür, kaldırıldığında sağ tık ve başlangıç kayıtlarını temizler.
+- **Taşınabilir (Portable):** `Prybin-Portable-vX.Y.Z-win-x64.zip` (veya tek dosya `Prybin.exe`) — kurulum gerektirmez.
+
+1. İsteğe bağlı olarak indirdiğiniz dosyanın bütünlüğünü `SHA256SUMS.txt` ile doğrulayın:
    ```powershell
-   Get-FileHash .\Prybin.exe -Algorithm SHA256
+   Get-FileHash .\Prybin-Setup-v1.0.0-win-x64.exe -Algorithm SHA256
    ```
-3. Dosyaları veya klasörleri Prybin penceresine sürükleyip bırakın ve **Medyaları Çıkar** butonuna tıklayın (varsayılan hedef: kaynak dosyanın yanında `<dosya>_prybin` klasörü).
+2. Dosyaları veya klasörleri Prybin penceresine sürükleyip bırakın ve **Medyaları Çıkar** butonuna tıklayın (varsayılan hedef: kaynak dosyanın yanında `<dosya>_prybin` klasörü).
 
 > **Windows SmartScreen Uyarısı:** Prybin imzasız açık kaynaklı bir çalıştırılabilir dosya olduğu için ilk açılışta Windows SmartScreen *"Windows kişisel bilgisayarınızı korudu"* uyarısı gösterebilir. **Ek bilgi → Yine de çalıştır** seçeneğini kullanabilir veya aşağıdaki adımlarla kaynaktan kendiniz derleyebilirsiniz.
 
